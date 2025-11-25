@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Surprise Box</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: radial-gradient(circle at center, #fdf6ff, #e8d7ff, #bfa6e0);
+        position: relative;
+    }
+    .petal {
+        position: absolute;
+        top: -50px;
+        width: 18px;
+        height: 18px;
+        background: white;
+        opacity: 0.9;
+        border-radius: 60% 40% 60% 40%;
+        animation: fall linear infinite;
+    }
+    @keyframes fall {
+        0% { transform: translateY(-50px) rotate(0deg); }
+        100% { transform: translateY(110vh) rotate(360deg); }
+    }
+    .box-wrap {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        height: 260px;
+    }
+    .box {
+        width: 220px;
+        height: 150px;
+        background: #70422f;
+        border-radius: 6px;
+        position: relative;
+        box-shadow: 0 22px 40px rgba(0,0,0,0.25);
+        cursor: pointer;
+        transition: transform .4s;
+    }
+    .box:active { transform: scale(.97); }
+
+    .lid {
+        position: absolute;
+        left: 0; right: 0;
+        top: -34px;
+        height: 54px;
+        background: #593223;
+        border-radius: 8px 8px 4px 4px;
+        transform-origin: center bottom;
+        transition: transform .7s ease;
+    }
+
+    .box.open .lid { transform: rotateX(75deg) translateY(-10px); }
+
+    .inner {
+        position: absolute; inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+    }
+
+    .item {
+        opacity: 0;
+        transform: scale(.6);
+        transition: opacity .6s, transform .6s;
+    }
+
+    .box.open .item {
+        opacity: 1;
+        transform: scale(1);
+    }
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+    <source src="https://files.freemusicarchive.org/storage-freemusicarchive-org/music/no_curator/DEE_YAN-KEY/Love/DEE_YAN-KEY_-_03_-_Romantic_Piano.mp3" type="audio/mpeg">
+</audio>
+
+<div class="box-wrap">
+    <div class="box" id="box">
+        <div class="lid"></div>
+
+        <div class="inner">
+            <svg class="item ring" viewBox="0 0 100 100" width="120">
+                <circle cx="50" cy="60" r="26" fill="#f7e6d9" stroke="#d9b89e" stroke-width="6"/>
+                <polygon points="50,15 68,45 32,45" fill="#ffecf5" stroke="#d48bb8" stroke-width="3"/>
+            </svg>
+        </div>
+    </div>
+</div>
+
+<script>
+const box = document.getElementById('box');
+box.addEventListener('click', () => box.classList.toggle('open'));
+</script>
+
+</body>
+</html>
